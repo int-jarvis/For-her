@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B241A" />
+  <title>भिंडी के लिए — एक और चैप्टर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="locked">
+  <!-- Living cozy brown teddy background -->
+  <div class="living-bg" id="livingBg" aria-hidden="true">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="paw-drift" id="pawDrift"></div>
+    <div class="bg-teddy-wall" id="bgTeddyWall"></div>
+  </div>
+
+  <!-- Heart cursor trail & tap bursts -->
+  <div class="cursor-trail-layer" id="cursorTrailLayer" aria-hidden="true"></div>
+  <div class="tap-fx-layer" id="tapFxLayer" aria-hidden="true"></div>
+
+  <!-- Interactive corner peeking teddy buddy -->
+  <button class="corner-teddy" id="cornerTeddy" type="button" aria-label="टेडी पर टैप करो" hidden>
+    <span class="teddy-speech" id="cornerTeddySpeech">हे भिंडी!</span>
+    <span class="teddy-art" data-teddy="peek"></span>
+  </button>
+
+  <!-- Background song preloaded natively for smooth playback -->
+  <audio id="bgMusic" src="assets/song.mp3" preload="auto" loop playsinline autoplay></audio>
+
+  <!-- Circular floating music toggle (visible from open) -->
+  <div class="sound-control" id="soundControl">
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="म्यूज़िक चालू या बंद करो"
+      aria-pressed="false" title="म्यूज़िक चालू / बंद">
+      <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+        <line x1="3" y1="3" x2="21" y2="21" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Sealed kraft envelope cover with waving teddy -->
+  <div class="envelope-stage" id="envelopeStage" role="dialog" aria-modal="true"
+    aria-label="भिंडी के लिए सीलबंद चिट्ठी">
+    <div class="envelope-copy">
+      <p class="envelope-date">4 October 2023 से</p>
+      <h1 class="envelope-heading">एक छोटी सी, दिल से लिखी बात — सिर्फ़ तुम्हारे लिए।</h1>
+    </div>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <button class="envelope-teddy-btn" id="envelopeTeddyBtn" type="button" aria-label="टेडी पर टैप करो">
+        <span class="teddy-speech envelope-speech" id="envelopeSpeech">टैप करो!</span>
+        <span class="teddy-art" data-teddy="wave"></span>
+      </button>
+
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+
+        <div class="envelope-letter">
+          <p class="mini-letter-to" id="envelopeMiniTo">भिंडी के लिए</p>
+          <p class="mini-letter-line">एक और चैप्टर?</p>
+          <span class="mini-letter-heart" aria-hidden="true">♥</span>
+        </div>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+
+        <button class="wax-seal" id="openSealBtn" type="button" aria-label="लिफ़ाफ़ा खोलने के लिए सील पर टैप करो">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 20.4c-.3 0-.6-.1-.8-.3C6.2 15.8 3 12.9 3 9.2 3 6.5 5.1 4.5 7.7 4.5c1.6 0 3.1.8 4.3 2.1 1.2-1.3 2.7-2.1 4.3-2.1 2.6 0 4.7 2 4.7 4.7 0 3.7-3.2 6.6-8.2 10.9-.2.2-.5.3-.8.3z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="open-hint-btn" id="openTextBtn" type="button">
+      Tap here to open
+    </button>
+  </div>
+
+  <!-- Main Keepsake Experience -->
+  <main class="keepsake" id="keepsake" aria-hidden="true">
+    <!-- Hero Opening -->
+    <header class="hero section" id="top">
+      <div class="hero-inner reveal">
+        <div class="hero-teddy-stage">
+          <button class="hero-teddy-btn" id="heroTeddyBtn" type="button" aria-label="टेडी को हग करो">
+            <span class="floating-balloon" aria-hidden="true">
+              <span class="balloon-heart">♥</span>
+              <span class="balloon-string"></span>
+            </span>
+            <span class="teddy-art" data-teddy="full"></span>
+            <span class="teddy-tap-pill" id="heroTeddyPill">Tap for a hug</span>
+          </button>
+        </div>
+
+        <p class="hero-kicker">4 Oct 2023 और 29 Feb 2024</p>
+        <h2 class="hero-title" id="openingLine">
+          चुपचाप रहकर भी, हम साथ में हमेशा अच्छे लगते थे।
+        </h2>
+        <p class="hero-sub" id="openingSubtext">
+          फ्रेंड्स से बेस्ट फ्रेंड्स बनने तक — कुछ रिश्ते ऐसे होते हैं जो एक और सिंपल, सच्चा चांस डिज़र्व करते हैं,
+          भिंडी।
+        </p>
+
+        <div class="time-keeper stitched-panel" aria-label="4 अक्टूबर 2023 से बीता समय">
+          <div class="time-unit">
+            <span class="time-value" id="yearsCount">0</span>
+            <span class="time-label">साल</span>
+          </div>
+          <div class="time-divider" aria-hidden="true"></div>
+          <div class="time-unit">
+            <span class="time-value" id="daysCount">0</span>
+            <span class="time-label">दिन</span>
+          </div>
+          <div class="time-divider" aria-hidden="true"></div>
+          <div class="time-unit">
+            <span class="time-value" id="leapCount">0</span>
+            <span class="time-label" id="leapLabel">लीप दिन</span>
+          </div>
+        </div>
+        <p class="time-caption" id="timeCaption">4 अक्टूबर 2023 के उस ख़ास दिन से</p>
+
+        <a class="soft-jump" href="#our-story">
+          <span>हमारी कहानी देखो</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Two Cozy Scrapbook Polaroids -->
+    <section class="section gallery-section" aria-label="हमारी ख़ास तारीख़ें">
+      <div class="keepsake-strip reveal" id="keepsakeStrip"></div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section class="section timeline-section" id="our-story">
+      <div class="section-head reveal">
+        <span class="mini-paw-badge" aria-hidden="true">
+          <svg viewBox="0 0 28 24" fill="currentColor">
+            <circle cx="7" cy="9" r="3" />
+            <circle cx="14" cy="5.5" r="3.2" />
+            <circle cx="21" cy="9" r="3" />
+            <ellipse cx="14" cy="15.5" rx="6.5" ry="5" />
+          </svg>
+        </span>
+        <h2>हम 'हम' कैसे बने</h2>
+        <p>आसान हँसी से लेकर, थोड़े मुश्किल दिनों तक।</p>
+      </div>
+
+      <ol class="timeline" id="timelineList"></ol>
+    </section>
+
+    <!-- Tap-to-flip Memory Notes -->
+    <section class="section reasons-section" id="reasons">
+      <div class="section-head reveal">
+        <span class="mini-paw-badge" aria-hidden="true">
+          <svg viewBox="0 0 28 24" fill="currentColor">
+            <circle cx="7" cy="9" r="3" />
+            <circle cx="14" cy="5.5" r="3.2" />
+            <circle cx="21" cy="9" r="3" />
+            <ellipse cx="14" cy="15.5" rx="6.5" ry="5" />
+          </svg>
+        </span>
+        <h2>कुछ छोटे नोट्स तुम्हारे लिए</h2>
+        <p>Tap each card to read.</p>
+        <p class="notes-progress" id="notesProgress">0 / 6 opened</p>
+      </div>
+
+      <div class="notes-grid" id="reasonsGrid"></div>
+      <p class="notes-complete-banner" id="notesCompleteBanner" hidden>
+        सारे नोट्स खुल गए — एक प्यारा टेडी हग तुम्हारे नाम!
+      </p>
+    </section>
+
+    <!-- Honest Letter with Sitting Teddy -->
+    <section class="section letter-section" id="letter">
+      <div class="letter-teddy-topper reveal">
+        <button class="pair-teddy-btn" id="letterTeddyBtn" type="button" aria-label="टेडी पर टैप करो">
+          <span class="teddy-art" data-teddy="heart"></span>
+        </button>
+      </div>
+
+      <article class="letter-sheet stitched-panel reveal">
+        <p class="letter-greeting" id="letterGreeting">हे भिंडी,</p>
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="letter-signoff">
+          <p class="signoff-name" id="signoffName">तुम्हारा दोस्त (और थोड़ा और)</p>
+          <span class="signoff-paw" aria-hidden="true">♥</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Shaking Promise Jar -->
+    <section class="section promise-section" id="promises">
+      <div class="promise-card stitched-panel reveal">
+        <div class="promise-jar-wrap" id="promiseJarWrap" aria-hidden="true">
+          <span class="jar-pop-heart" id="jarPopHeart">♥</span>
+          <svg class="promise-jar-svg" viewBox="0 0 72 78" fill="none">
+            <rect x="20" y="9" width="32" height="9" rx="4" fill="#9C6644" stroke="#5B3623" stroke-width="2" />
+            <path d="M18 18h36l6 10v34a9 9 0 0 1-9 9H21a9 9 0 0 1-9-9V28l6-10z" fill="#FFF7EE" stroke="#6E442D"
+              stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M16 32h40v28a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V32z" fill="#F2DEC8" opacity="0.72" />
+            <rect x="21" y="42" width="12" height="9" rx="2" transform="rotate(-12 27 46)" fill="#E9B886"
+              opacity="0.9" />
+            <rect x="36" y="46" width="12" height="9" rx="2" transform="rotate(14 42 50)" fill="#DFA195"
+              opacity="0.9" />
+            <rect x="27" y="53" width="12" height="9" rx="2" transform="rotate(-5 33 57)" fill="#F9ECE0"
+              stroke="#C98A55" stroke-width="1" />
+            <path
+              d="M36 39c-3.8-3-7-5.8-7-9.2 0-2.4 1.9-4.1 4.1-4.1 1.4 0 2.4.7 2.9 1.8.5-1.1 1.5-1.8 2.9-1.8 2.2 0 4.1 1.7 4.1 4.1 0 3.4-3.2 6.2-7 9.2z"
+              fill="#C96F66" />
+          </svg>
+        </div>
+
+        <h2>एक वादे के लिए जार हिलाओ</h2>
+        <p class="promise-display" id="promiseDisplay" aria-live="polite">
+          Tap below to pick a promise for our fresh start.
+        </p>
+
+        <button class="promise-btn" id="promiseBtn" type="button">
+          Shake &amp; pick a promise
+        </button>
+        <p class="promise-counter" id="promiseCounter"></p>
+      </div>
+    </section>
+
+    <!-- Cozy Starry Cabin Twilight Finale -->
+    <section class="twilight-section" id="question">
+      <div class="stars-layer" id="starsLayer" aria-hidden="true"></div>
+      <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
+      <canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
+
+      <div class="twilight-inner reveal">
+        <div class="twilight-scene" aria-hidden="true">
+          <svg class="moon-svg" viewBox="0 0 72 72" fill="none">
+            <path d="M44.5 11.5A25 25 0 1 0 59 48.2 19.5 19.5 0 0 1 44.5 11.5z" fill="currentColor" opacity="0.95" />
+            <circle cx="54" cy="19" r="2" fill="currentColor" opacity="0.9" />
+            <circle cx="61" cy="30" r="1.2" fill="currentColor" opacity="0.7" />
+          </svg>
+        </div>
+
+        <button class="twilight-teddy-btn" id="twilightTeddyBtn" type="button" aria-label="टेडी पर टैप करो">
+          <span class="teddy-art" data-teddy="heart"></span>
+        </button>
+
+        <div id="proposalPrompt">
+          <p class="twilight-date">इन प्यारे तारों के नीचे</p>
+          <h2 class="proposal-title" id="proposalTitle">I Love You. Do You Love Me too?</h2>
+          <p class="proposal-sub" id="proposalSubtext">
+            कोई प्रेशर नहीं, कोई जल्दी नहीं — बस दो लोग जो जानते हैं कि वे साथ अच्छे लगते हैं, एक बार फिर आराम से बात
+            करके शुरू करने की सोच रहे हैं।
+          </p>
+
+          <div class="proposal-actions">
+            <button class="answer-btn answer-yes" id="yesBtn" type="button">
+              Yes, I Love You Too!
+            </button>
+            <button class="answer-btn answer-talk" id="talkBtn" type="button">
+              No!
+            </button>
+          </div>
+        </div>
+
+        <div class="proposal-response" id="proposalResponse" hidden aria-live="polite">
+          <div class="response-icon" id="responseIcon" aria-hidden="true">♥</div>
+          <h3 class="response-title" id="responseTitle"></h3>
+          <p class="response-text" id="responseText"></p>
+          <p class="response-stamp" id="responseStamp"></p>
+
+          <div class="response-actions">
+            <a class="answer-btn answer-yes" id="replyLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              Send on WhatsApp
+            </a>
+            <button class="answer-btn answer-talk" id="copyReplyBtn" type="button">
+              Copy message
+            </button>
+          </div>
+          <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+
+          <button class="replay-link" id="reconsiderBtn" type="button">
+            Read the question again
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scroll-linked Animated Walking Couple -->
+  <div class="story-walk-dock" id="storyWalkDock" aria-hidden="true" hidden>
+    <div class="story-walk-inner">
+      <div class="story-track" id="storyTrack">
+        <div class="track-line">
+          <div class="track-fill" id="trackFill"></div>
+        </div>
+
+        <div class="track-dots">
+          <span style="left: 0%"></span>
+          <span style="left: 20%"></span>
+          <span style="left: 40%"></span>
+          <span style="left: 60%"></span>
+          <span style="left: 80%"></span>
+          <span style="left: 100%"></span>
+        </div>
+
+        <div class="couple-walker mood-friends" id="coupleWalker">
+          <div class="mood-bubble" id="moodBubble">✦</div>
+
+          <!-- Boy Character -->
+          <svg class="walker walker-boy" viewBox="0 0 46 68" fill="none" aria-hidden="true">
+            <ellipse class="ground-shadow" cx="23" cy="64" rx="10" ry="2.6" fill="currentColor" opacity="0.18" />
+            <g class="limb leg-back">
+              <path d="M21 44 L19 59" stroke="#4D3326" stroke-width="5.2" stroke-linecap="round" />
+              <ellipse cx="20.5" cy="60.5" rx="4.2" ry="2.3" fill="#2F1C14" />
+            </g>
+            <g class="limb arm-back">
+              <path d="M21 29 L17 40" stroke="#6E4630" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="17" cy="40.5" r="2.2" fill="#F2C6AA" />
+            </g>
+            <rect x="16" y="25" width="14" height="20" rx="6.5" fill="#7C5038" />
+            <path d="M16 27 Q23 30 30 27" stroke="#D9A36B" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <path d="M25 28 L27.5 34.5" stroke="#C98A55" stroke-width="2.6" stroke-linecap="round" />
+            <g class="limb leg-front">
+              <path d="M25 44 L27 59" stroke="#3D261C" stroke-width="5.2" stroke-linecap="round" />
+              <ellipse cx="28.5" cy="60.5" rx="4.2" ry="2.3" fill="#25160F" />
+            </g>
+            <g class="limb arm-front">
+              <path d="M25 29 L29 40" stroke="#8C5B40" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="29" cy="40.5" r="2.2" fill="#F4CBB0" />
+            </g>
+            <g class="head-bob">
+              <circle cx="23" cy="15" r="10.2" fill="#F4CBB0" />
+              <path
+                d="M12.6 14.5 C12.4 7.4 17.5 3.8 24.4 4.2 C29.7 4.5 33.4 8.2 33.4 13.8 C31.4 10.6 28.4 9.5 23.2 9.8 C18.2 10.1 15 11.4 12.6 14.5 Z"
+                fill="#2D1B14" />
+              <circle cx="26.2" cy="15.2" r="1.35" fill="#2D1B14" />
+              <circle cx="20.6" cy="15.4" r="1.2" fill="#2D1B14" opacity="0.88" />
+              <circle cx="28.3" cy="17.8" r="1.8" fill="#E39289" opacity="0.58" />
+              <path d="M22.2 19.3 Q24.2 21.1 26.2 19.2" stroke="#6E3D36" stroke-width="1.25" stroke-linecap="round"
+                fill="none" />
+            </g>
+          </svg>
+
+          <span class="hold-heart" id="holdHeart" aria-hidden="true">♥</span>
+
+          <!-- Girl Character (Bhindi) -->
+          <svg class="walker walker-girl" viewBox="0 0 46 68" fill="none" aria-hidden="true">
+            <ellipse class="ground-shadow" cx="23" cy="64" rx="10" ry="2.6" fill="currentColor" opacity="0.18" />
+            <g class="ponytail">
+              <path d="M14 14 C8.5 15 6.5 22 9.5 28 C12.5 24 14 20 15.5 16.5 Z" fill="#2D1B14" />
+              <circle cx="14.5" cy="14" r="2.7" fill="#E5C09A" />
+              <circle cx="14.5" cy="14" r="1.3" fill="#C96F66" />
+            </g>
+            <g class="limb leg-back">
+              <path d="M21 47 L19.5 59.5" stroke="#EABFA3" stroke-width="4.2" stroke-linecap="round" />
+              <ellipse cx="20.8" cy="60.8" rx="3.9" ry="2.1" fill="#7D4238" />
+            </g>
+            <g class="limb arm-back">
+              <path d="M20 29 L16 39" stroke="#F0C4A8" stroke-width="3.7" stroke-linecap="round" />
+            </g>
+            <g class="limb leg-front">
+              <path d="M25 47 L26.5 59.5" stroke="#F4CBB0" stroke-width="4.2" stroke-linecap="round" />
+              <ellipse cx="28" cy="60.8" rx="3.9" ry="2.1" fill="#B55B54" />
+            </g>
+            <path d="M16.5 26 C16.5 24.5 29.5 24.5 29.5 26 L34 49 C34.2 50.2 11.8 50.2 12 49 Z" fill="#CC776B" />
+            <path d="M13 47.4 Q23 49.4 33 47.4" stroke="#FBF1E4" stroke-width="1.6" stroke-linecap="round"
+              opacity="0.9" />
+            <path d="M19.5 25 Q23 28.4 26.5 25" stroke="#FBF1E4" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+            <g class="limb arm-front">
+              <path d="M26 29 L30.5 39" stroke="#F4CBB0" stroke-width="3.7" stroke-linecap="round" />
+            </g>
+            <g class="head-bob">
+              <circle cx="23" cy="15.2" r="9.9" fill="#F5CEB4" />
+              <path
+                d="M12.8 16 C12.4 7.8 17.8 4.2 24.2 4.6 C29.6 4.9 33.1 8.8 32.9 14.8 C30.6 11.2 27.6 9.8 22.8 10.2 C18.2 10.6 15.2 12.2 12.8 16 Z"
+                fill="#2D1B14" />
+              <circle cx="24" cy="13.1" r="0.9" fill="#A64B45" />
+              <circle cx="26.1" cy="15.6" r="1.35" fill="#2D1B14" />
+              <circle cx="20.6" cy="15.7" r="1.2" fill="#2D1B14" opacity="0.88" />
+              <circle cx="28.1" cy="18.1" r="1.95" fill="#E39289" opacity="0.65" />
+              <circle cx="19" cy="18.2" r="1.5" fill="#E39289" opacity="0.48" />
+              <path d="M21.9 19.6 Q24 21.4 26 19.4" stroke="#7A3C38" stroke-width="1.25" stroke-linecap="round"
+                fill="none" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
